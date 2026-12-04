@@ -257,6 +257,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
 .tkr input[type=text]:focus,.tkr textarea:focus{outline:none;border-color:#0078d7}
 .tkr input.hl{box-shadow:0 0 0 3px var(--bad)}
 #cuCmd{width:300px} #cuTo{width:44px}
+#dbPath{width:250px} #dbTo{width:44px}
 .tkr textarea{flex:1;min-height:0;width:100%;resize:none;line-height:1.4;font-size:12px}
 .tkr button{font-family:inherit;font-size:13px;border:1px solid #adadad;background:#e1e1e1;padding:2px 14px;cursor:pointer;color:#000}
 .tkr button:hover:not(:disabled){border-color:#0078d7;background:#e5f1fb}
@@ -303,7 +304,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
   <!-- ============ 0 封面 ============ -->
   <section id="s-cover" class="slide cover" data-act="1">
     <h1>一個 exe，一次測完一整批</h1>
-    <p class="sub">ALL228X 出廠測試工具 v5｜使用教學（v2 草稿）</p>
+    <p class="sub">ALL228X 出廠測試工具 v6｜使用教學（v3）</p>
     <div class="cover-devices" id="coverDevices"></div>
     <p class="note">最多 10 台同時進行，跑完一台就補上下一台</p>
   </section>
@@ -368,7 +369,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
     <p class="sub">Windows 10／11（64 位元），不需要安裝 Python 或其他軟體</p>
     <div class="two-col">
       <ol class="steps-list">
-        <li>下載 <code>all228x_factory_test_tool_v5.exe</code></li>
+        <li>下載 <code>all228x_factory_test_tool_v6.exe</code></li>
         <li>放在可以寫入的資料夾（例如桌面），結果檔會存在 exe 旁邊</li>
         <li>點兩下開啟，啟動時要先解壓，約需 2～5 秒</li>
         <li>跳出 SmartScreen：點「其他資訊」→「仍要執行」</li>
@@ -380,7 +381,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
           <h3>Windows 已保護您的電腦</h3>
           <p>Microsoft Defender SmartScreen 已防止某個無法辨識的應用程式啟動。執行此應用程式可能會讓您的電腦暴露在風險中。</p>
           <p class="ss-1"><span class="ss-link ss-hl">其他資訊</span></p>
-          <p class="ss-2">應用程式：all228x_factory_test_tool_v5.exe<br>發行者：未知的發行者</p>
+          <p class="ss-2">應用程式：all228x_factory_test_tool_v6.exe<br>發行者：未知的發行者</p>
           <div class="ss-btns"><span class="ss-btn ss-2 ss-hl">仍要執行</span><span class="ss-btn">不要執行</span></div>
         </div>
         <div class="ss-ctrl">
@@ -416,7 +417,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
       <div class="tkr-wrap">
         <div class="tkr-try"><label><input type="checkbox" id="ipNic" checked> 模擬：本機網卡在 192.168.100 網段</label></div>
         <div class="tkr" id="ipWin">
-          <div class="tt"><span>ALL228X 出廠測試工具 v5（部分畫面）</span><span class="mock">可操作示意</span></div>
+          <div class="tt"><span>ALL228X 出廠測試工具 v6（部分畫面）</span><span class="mock">可操作示意</span></div>
           <fieldset>
             <legend>網段設定</legend>
             <div class="row">Class C 網段 192.168. <input type="text" id="tkIpC" value="100" autocomplete="off"> （只填第三段，例如 100）</div>
@@ -442,12 +443,13 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
       <div class="tkr-wrap">
         <div class="tkr-try"><label><input type="checkbox" id="mdFail"> 模擬：指令回傳錯誤碼</label></div>
         <div class="tkr" id="mdWin">
-          <div class="tt"><span>ALL228X 出廠測試工具 v5（部分畫面）</span><span class="mock">可操作示意</span></div>
+          <div class="tt"><span>ALL228X 出廠測試工具 v6（部分畫面）</span><span class="mock">可操作示意</span></div>
           <fieldset>
             <legend>測試模式</legend>
             <label><input type="radio" name="mdMode" value="stress" checked> stress（stress --cpu 6 -&gt; stress --vm 15）</label>
             <label><input type="radio" name="mdMode" value="allhicom"> allhicom（sudo allhicom）</label>
             <label><input type="radio" name="mdMode" value="custom"> 自訂指令（填在下方欄位）</label>
+            <label><input type="radio" name="mdMode" value="deb"> 安裝 deb（選擇下方檔案）</label>
             <label><input type="radio" name="mdMode" value="none"> 不執行測試（只做設定變更）</label>
           </fieldset>
           <div class="ctrl"><button id="mdStart">Start</button><button disabled>Stop</button><span id="mdProg">進度：尚未開始</span></div>
@@ -482,12 +484,13 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
           <label><input type="checkbox" id="cuNopass" checked> 設備有設 sudo 免密碼</label>
         </div>
         <div class="tkr" id="cuWin">
-          <div class="tt"><span>ALL228X 出廠測試工具 v5（部分畫面）</span><span class="mock">可操作示意</span></div>
+          <div class="tt"><span>ALL228X 出廠測試工具 v6（部分畫面）</span><span class="mock">可操作示意</span></div>
           <fieldset>
             <legend>測試模式</legend>
             <label><input type="radio" name="cuMode" value="stress"> stress（stress --cpu 6 -&gt; stress --vm 15）</label>
             <label><input type="radio" name="cuMode" value="allhicom"> allhicom（sudo allhicom）</label>
             <label><input type="radio" name="cuMode" value="custom" checked> 自訂指令（填在下方欄位）</label>
+            <label><input type="radio" name="cuMode" value="deb"> 安裝 deb（選擇下方檔案）</label>
             <label><input type="radio" name="cuMode" value="none"> 不執行測試（只做設定變更）</label>
             <div class="row" style="padding-left:18px">指令：<input type="text" id="cuCmd" autocomplete="off"> timeout（分鐘）：<input type="text" id="cuTo" value="90" autocomplete="off"></div>
           </fieldset>
@@ -498,6 +501,41 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
           </div></div>
         </div>
         <div class="tkr-res" id="cuRes">在指令欄填一行指令，按 Start 看看。（假設 IP 清單已解析出 2 台、帳密已填）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ v3 新增：安裝 deb ============ -->
+  <section id="s-deb" class="slide" data-act="2">
+    <h1>安裝 deb 也會先讓你確認</h1>
+    <p class="sub">v6 新增：把本機的 deb 傳到每台設備並安裝，不用再逐台 scp</p>
+    <div class="two-col">
+      <ol class="steps-list">
+        <li>按「選擇檔案…」選 deb，選完會自動切到「安裝 deb」</li>
+        <li>確認視窗會顯示：檔名、大小、timeout、IP 數量</li>
+        <li>每台：傳到 <code>/tmp</code> → <code>dpkg -i</code> 安裝 → 讀回狀態與版本驗證 → 刪除暫存檔</li>
+        <li>設備要設定 sudo 免密碼；<b>缺相依套件會安裝失敗</b>，要先另外裝好相依的 deb</li>
+      </ol>
+      <div class="tkr-wrap">
+        <div class="tkr-try">試試看：
+          <button data-deb="zip">選錯檔（.zip）</button>
+          <button data-to="abc">timeout 填錯</button>
+          <button data-deb="">清空檔案</button>
+          <label><input type="checkbox" id="dbNopass" checked> 設備有設 sudo 免密碼</label>
+          <label><input type="checkbox" id="dbDep"> 模擬：缺相依套件</label>
+        </div>
+        <div class="tkr" id="dbWin">
+          <div class="tt"><span>ALL228X 出廠測試工具 v6（部分畫面）</span><span class="mock">可操作示意</span></div>
+          <fieldset>
+            <legend>測試模式</legend>
+            <label><input type="radio" name="dbMode" value="custom"> 自訂指令（填在下方欄位）</label>
+            <label><input type="radio" name="dbMode" value="deb" checked> 安裝 deb（選擇下方檔案）</label>
+            <div class="row" style="padding-left:18px">deb：<input type="text" id="dbPath" autocomplete="off"> <button id="dbChoose">選擇檔案…</button> timeout（分鐘）：<input type="text" id="dbTo" value="30" autocomplete="off"></div>
+          </fieldset>
+          <div class="ctrl"><button id="dbStart">Start</button><button disabled>Stop</button><span id="dbProg">進度：尚未開始</span></div>
+          <fieldset class="grow"><legend>Log</legend><textarea id="dbLog" readonly></textarea></fieldset>
+        </div>
+        <div class="tkr-res" id="dbRes"></div>
       </div>
     </div>
   </section>
@@ -521,7 +559,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
           <label><input type="checkbox" id="stNopass" checked> 設備有設 sudo 免密碼</label>
         </div>
         <div class="tkr" id="stWin">
-          <div class="tt"><span>ALL228X 出廠測試工具 v5（部分畫面）</span><span class="mock">可操作示意</span></div>
+          <div class="tt"><span>ALL228X 出廠測試工具 v6（部分畫面）</span><span class="mock">可操作示意</span></div>
           <fieldset>
             <legend>設定變更（勾選才執行，需設備 sudo 免密碼）</legend>
             <div class="row">
@@ -548,7 +586,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
       <label>測試模式
         <select id="flMode">
           <option value="stress">stress</option><option value="allhicom">allhicom</option>
-          <option value="custom">自訂指令</option><option value="none">不執行測試</option>
+          <option value="custom">自訂指令</option><option value="deb">安裝 deb</option><option value="none">不執行測試</option>
         </select></label>
       <label><input type="checkbox" id="flSet"> 有勾設定變更（時區／鍵盤）</label>
       <label><input type="checkbox" id="flReboot" checked> 有勾完成後重開機</label>
@@ -560,7 +598,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
       <select id="flFailAt"></select>
     </div>
     <div class="flow-msg" id="flMsg">按「正常跑一台」或「模擬失敗」看看。</div>
-    <p class="note" style="margin-top:10px">stress／allhicom 的指令回傳錯誤碼時<b>不會停</b>，一樣會寫結果檔，錯誤只記在 Log。</p>
+    <p class="note" style="margin-top:10px">stress／allhicom 的指令回傳錯誤碼時<b>不會停</b>，一樣會寫結果檔，錯誤只記在 Log。安裝 deb 的 <code>dpkg -i</code> 失敗也一樣會寫結果檔（<code>verify=fail</code>）。</p>
   </section>
 
   <!-- ============ v2 新增：看懂 Log ============ -->
@@ -592,6 +630,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
           <button data-t="test">stress／allhicom</button>
           <button data-t="set">有做設定變更</button>
           <button data-t="custom">自訂指令</button>
+          <button data-t="deb">安裝 deb</button>
         </div>
         <div class="tkr" style="flex:none;margin-bottom:8px">
           <div class="ctrl" style="margin:6px 10px"><button id="resStart">Start</button><span id="resProg">進度：尚未開始</span>
@@ -640,7 +679,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
         <div class="face front"><div class="k">sudo</div><div class="q">要輸入密碼時，工具會幫我輸入？</div><div class="hint">點擊翻面</div></div>
         <div class="face back"><h3>不會，設備要設定免密碼</h3><ul>
           <li>設備帳號要設定 sudo 免密碼（NOPASSWD）</li>
-          <li>沒設定的話，設定變更和含 sudo 的自訂指令都會略過該台</li>
+          <li>沒設定的話，設定變更、含 sudo 的自訂指令和安裝 deb 都會略過該台</li>
           <li>Log 會出現「sudo 需要密碼或權限不足」</li>
         </ul></div>
       </div></button>
@@ -935,6 +974,8 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
       mac: ["MAC 不符", "MAC 不符合 00:0f:c9 開頭，略過。"],
       set: ["設定變更失敗", "sudo 需要密碼或權限不足，無法變更設定，略過此設備"],
       test: ["自訂指令的 sudo 不是免密碼", "自訂指令含 sudo，但 sudo 需要密碼或權限不足，略過此設備"],
+      debsudo: ["安裝 deb 的 sudo 不是免密碼", "安裝 deb 需要 sudo，但 sudo 需要密碼或權限不足，略過此設備", "test"],
+      debup: ["deb 上傳失敗", "執行過程發生錯誤：（錯誤訊息）", "test"],
     };
     const flow = $("#flow");
     flow.innerHTML = STEPS.map((s, i) =>
@@ -953,7 +994,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
         reboot: set && rbChk.checked,
       };
     }
-    const TEST_LABEL = { stress: "stress 兩道指令", allhicom: "allhicom", custom: "自訂指令", none: "不執行測試" };
+    const TEST_LABEL = { stress: "stress 兩道指令", allhicom: "allhicom", custom: "自訂指令", deb: "安裝 deb", none: "不執行測試" };
 
     function reset() {
       gen++;
@@ -968,6 +1009,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
       const opts = ["ssh", "mac"];
       if (p.set) opts.push("set");
       if (mode.value === "custom") opts.push("test");
+      if (mode.value === "deb") opts.push("debsudo", "debup");
       const prev = failAt.value;
       failAt.innerHTML = opts.map(k => `<option value="${k}">失敗在：${FAILS[k][0]}</option>`).join("");
       if (opts.includes(prev)) failAt.value = prev;
@@ -987,6 +1029,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
       reset();
       if ($("#flRun").disabled) return;
       const my = gen, p = plan();
+      const failStep = failKey && (FAILS[failKey][2] || failKey);
       $("#flRun").disabled = $("#flFail").disabled = true;
       msg.textContent = "執行中…";
       let stopped = false;
@@ -999,7 +1042,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
         await sleep(750);
         if (my !== gen) return;
         el.classList.remove("active");
-        if (k === failKey) {
+        if (k === failStep) {
           el.classList.add("fail");
           $(".st", el).textContent = "停在這裡";
           stopped = true;
@@ -1048,13 +1091,20 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
         row("ALL228X-04", "00:0f:c9:00:00:04", [["rc=1", "rc"]]),
         row("ALL228X-02", "00:0f:c9:00:00:02", [["rc=0", "rc"]]),
       ],
+      deb: [
+        row("ALL228X-01", "00:0f:c9:00:00:01", [["deb=example_1.0_arm64.deb", "deb"], ["rc=0", "rc"], ["verify=ok", "verify"]]),
+        row("ALL228X-04", "00:0f:c9:00:00:04", [["deb=example_1.0_arm64.deb", "deb"], ["rc=1", "rc"], ["verify=fail", "verify"]]),
+        row("ALL228X-02", "00:0f:c9:00:00:02", [["deb=example_1.0_arm64.deb", "deb"], ["rc=0", "rc"], ["verify=ok", "verify"]]),
+      ],
     };
     const INFO = {
       hostname: ["hostname", "設備上 <code>hostname</code> 指令的結果；讀不到時改寫 IP。"],
       mac: ["mac", "通過防呆的那個 MAC（00:0f:c9 開頭，小寫）。<br>stress／allhicom 有這一行只代表<b>跑完</b>，不等於測試通過。"],
       tz: ["tz=", "有勾「更改時區」，而且改完讀回驗證通過，才會出現。"],
       kb: ["kb=", "有勾「更改鍵盤佈局」，而且改完讀回驗證通過，才會出現。"],
-      rc: ["rc=", "自訂指令的 exit code，成功或失敗都會寫。<br>0 通常代表成功，其他數字請對照 Log 裡的 stdout／stderr。"],
+      rc: ["rc=", "自訂指令或 <code>dpkg -i</code> 的 exit code，成功或失敗都會寫。<br>0 通常代表成功，其他數字請對照 Log 裡的輸出。"],
+      deb: ["deb=", "安裝的 deb 檔名。只要有執行到 <code>dpkg -i</code> 就會寫，不論成敗。"],
+      verify: ["verify=", "安裝後讀回驗證：套件狀態是 <code>install ok installed</code>，而且版本等於 deb 裡的版本，才是 <code>ok</code>。<br>判斷有沒有裝好，<b>看這一欄</b>。"],
     };
     const pre = $("#resPre"), explain = $("#resExplain");
     let timer = null;
@@ -1080,7 +1130,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
     async function run() {
       show(resKey);
       const my = gen, rows = FILES[resKey];
-      const label = resKey === "custom" ? LBL.custom : LBL.stress;
+      const label = resKey === "custom" ? LBL.custom : resKey === "deb" ? LBL.deb : LBL.stress;
       const order = [rows[0], null, ...rows.slice(1)];
       const total = order.length;
       $("#resStart").disabled = true;
@@ -1138,6 +1188,7 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
     stress: "stress（stress --cpu 6 -> stress --vm 15）",
     allhicom: "allhicom（sudo allhicom）",
     custom: "自訂指令（填在下方欄位）",
+    deb: "安裝 deb（選擇下方檔案）",
     none: "不執行測試（只做設定變更）",
   };
   const IPS = [10, 50, 51, 52, 53].map(n => `192.168.100.${n}`);
@@ -1257,10 +1308,14 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
         await dialog("warn", "提醒", "測試模式選了「不執行測試」，又沒勾任何設定變更，沒有事情可做");
         return say("warn", "被擋下：這頁沒勾設定變更，選「不執行測試」就沒有事情可做。");
       }
+      if (mode === "deb") {
+        await dialog("warn", "提醒", "選了「安裝 deb」，但還沒選 deb 檔");
+        return say("warn", "被擋下：安裝 deb 要先選檔案。下一頁可以實際操作，它也會先跳確認視窗。");
+      }
       if (mode !== "custom") {
         reset();
         log(`開始測試，共 ${DEMO_IPS.length} 個目標，模式：${LBL[mode]}，結果檔：（exe 所在資料夾）\\${RESULT_NAME}`);
-        return say("", "其他模式<b>不會</b>跳確認視窗，按 Start 就直接開始。只有自訂指令會先確認。");
+        return say("", "stress／allhicom <b>不會</b>跳確認視窗，按 Start 就直接開始。只有自訂指令和安裝 deb 會先確認。");
       }
       const cmd = cmdIn.value.split("\n").join(" ").trim();
       if (!cmd) {
@@ -1439,6 +1494,10 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
         cmds: cmd(1, "（你在「指令」欄填的那一行）") + '<p class="note">多道指令寫在同一行，用 &amp;&amp; 或 ; 串接</p>',
         notes: ["按 Start 後先跳確認視窗", "指令有 sudo：設備必須設定免密碼，否則略過那台", "Log 記 exit code 和 stdout 最後 20 行，失敗時附 stderr", "結果檔多一欄 rc=（exit code）"],
       },
+      deb: {
+        cmds: cmd(1, "用 SFTP 把 deb 傳到設備 /tmp/") + cmd(2, "sudo dpkg -i 安裝") + cmd(3, "讀回套件狀態與版本驗證，刪除 /tmp 暫存檔"),
+        notes: ["按 Start 後先跳確認視窗", "設備必須設定 sudo 免密碼，否則略過那台", "缺相依套件會安裝失敗：設備沒網路，要先另外裝好相依的 deb", "結果檔多三欄 deb=、rc=、verify="],
+      },
       none: {
         cmds: '<p style="font-size:17px;margin:0">不跑任何測試指令，只做「設定變更」（時區／鍵盤）</p>',
         notes: ["一定要勾至少一項設定變更，否則按 Start 會被擋下", "設定成功才寫一行到結果檔"],
@@ -1466,6 +1525,10 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
       if (m === "custom") {
         await dialog("warn", "提醒", "選了「自訂指令」，但指令欄位是空的");
         return tkSay(res, "warn", "被擋下：自訂指令要先填指令。下一頁可以實際操作。");
+      }
+      if (m === "deb") {
+        await dialog("warn", "提醒", "選了「安裝 deb」，但還沒選 deb 檔");
+        return tkSay(res, "warn", "被擋下：安裝 deb 要先選檔案。後面「安裝 deb」那頁可以實際操作。");
       }
       const my = ++gen, fail = $("#mdFail").checked;
       const L = msg => log(`[${IP}] ${msg}`);
@@ -1497,6 +1560,111 @@ h1{font-size:36px;margin:0 0 6px;letter-spacing:.5px}
         $("#mdProg").textContent = "進度：尚未開始"; $("#mdStart").disabled = false;
         pick("stress");
         tkSay(res, "", "選一個模式按 Start。（假設 IP 已解析出 1 台、帳密已填）");
+      },
+      leave() { gen++; },
+    };
+  }
+
+  // ---------- v3 安裝 deb：選檔＋Start（檢查與訊息照 v6 on_start／install_deb） ----------
+  {
+    const pathIn = $("#dbPath"), toIn = $("#dbTo"), res = $("#dbRes");
+    const dialog = tkDialog($("#dbWin")), log = tkLogger($("#dbLog"));
+    const DEMO_IPS = ["192.168.100.10", "192.168.100.11"];
+    const SAMPLE = "D:\\deb\\example_1.0_arm64.deb";   // 範例檔名
+    const PKG = "example", VER = "1.0";
+    let gen = 0;
+    const mark = el => { el.classList.add("hl"); el.focus(); setTimeout(() => el.classList.remove("hl"), 1500); };
+    const base = p => p.split(/[\\/]/).pop();
+
+    $("#dbChoose").onclick = () => {
+      pathIn.value = SAMPLE;
+      $$("[name=dbMode]").find(r => r.value === "deb").checked = true;
+      tkSay(res, "", "已選好檔案（範例），模式也自動切到「安裝 deb」。按 Start 看看。");
+    };
+
+    $("#dbStart").onclick = async () => {
+      if ($$("[name=dbMode]").find(r => r.checked).value !== "deb")
+        return tkSay(res, "", "這頁示範的是「安裝 deb」，自訂指令請看前一頁。");
+      const path = pathIn.value.trim();
+      if (!path) {
+        await dialog("warn", "提醒", "選了「安裝 deb」，但還沒選 deb 檔");
+        mark(pathIn);
+        return tkSay(res, "warn", "被擋下：還沒選 deb 檔。按畫面上的「選擇檔案…」。");
+      }
+      if (!path.toLowerCase().endsWith(".deb")) {
+        await dialog("warn", "提醒", `找不到 deb 檔，或副檔名不是 .deb：\n${path}`);
+        mark(pathIn);
+        return tkSay(res, "warn", "被擋下：副檔名不是 .deb，還沒開始。");
+      }
+      const toText = toIn.value.trim() || "30";
+      if (!/^[0-9]+$/.test(toText) || +toText <= 0) {
+        await dialog("warn", "提醒", `timeout 格式錯誤：${toText}（需為正整數，單位分鐘）`);
+        mark(toIn);
+        return tkSay(res, "warn", "被擋下：timeout 要填正整數（分鐘），還沒開始。");
+      }
+      const to = +toText, name = base(path), remote = `/tmp/${name}`;
+      const yes = await dialog("ask", "確認安裝 deb",
+        `將對 ${DEMO_IPS.length} 個 IP 中的目標設備安裝：\n\n${name}（（檔案大小） KB）\n\ntimeout：${to} 分鐘\n\n確定要繼續嗎？`);
+      if (!yes) return tkSay(res, "", "按了「否」：沒有開始，設備沒有任何改變。");
+
+      const my = ++gen, nopass = $("#dbNopass").checked, dep = $("#dbDep").checked;
+      const step = async ms => { await sleep(ms); return my === gen; };
+      $("#dbStart").disabled = true;
+      log.clear();
+      tkSay(res, "", "執行中…");
+      log(START_OF(DEMO_IPS.length, "deb"));
+      log(`安裝 deb：${path}，timeout ${to} 分鐘`);
+      $("#dbProg").textContent = `進度：0/${DEMO_IPS.length}`;
+      const lines = [];
+      for (const [i, ip] of DEMO_IPS.entries()) {
+        const L = m => log(`[${ip}] ${m}`);
+        const mac = `00:0f:c9:00:00:0${i + 1}`;
+        if (!(await step(500))) return;
+        L(`確認為目標設備，MAC=${mac}，開始執行模式：${LBL.deb}`);
+        if (!(await step(400))) return;
+        if (!nopass) {
+          L("安裝 deb 需要 sudo，但 sudo 需要密碼或權限不足，略過此設備");
+        } else {
+          L(`已上傳 ${name} 到 ${remote}`);
+          if (!(await step(400))) return;
+          L(`執行安裝：dpkg -i ${remote}（套件 ${PKG} ${VER}，timeout ${to} 分鐘）`);
+          if (!(await step(900))) return;
+          const rc = dep ? 1 : 0;
+          L(`dpkg -i exit code=${rc}`);
+          L(dep
+            ? `dpkg 輸出（最後 3 行）：\ndpkg: dependency problems prevent configuration of ${PKG}:\n ${PKG} depends on （相依套件）; however:\n  Package （相依套件） is not installed.`
+            : `dpkg 輸出（最後 2 行）：\nUnpacking ${PKG} (${VER}) ...\nSetting up ${PKG} (${VER}) ...`);
+          if (!(await step(400))) return;
+          L(dep ? `驗證：狀態=install ok unpacked，版本=${VER} → 失敗` : `驗證：狀態=install ok installed，版本=${VER} → OK`);
+          if (dep) L("安裝失敗；若是缺相依套件，設備沒網路無法自動補，需一併提供相依的 deb");
+          L(`${LBL.deb} 全部執行完畢，寫入記錄檔`);
+          lines.push(`ALL228X-0${i + 1},${mac},deb=${name},rc=${rc},verify=${dep ? "fail" : "ok"}`);
+        }
+        $("#dbProg").textContent = `進度：${i + 1}/${DEMO_IPS.length}`;
+      }
+      log("全部設備處理完畢");
+      $("#dbStart").disabled = false;
+      if (!lines.length)
+        tkSay(res, "bad", "2 台都被略過：設備沒設 sudo 免密碼，<b>沒有上傳也沒有安裝，結果檔不會有這 2 台。</b>");
+      else if (dep)
+        tkSay(res, "bad", `安裝失敗，但<b>一樣寫入結果檔</b>，看 <code>verify=fail</code> 就知道：<br><code>${lines[0]}</code>`);
+      else
+        tkSay(res, "ok", `安裝並驗證成功，結果檔寫入 ${lines.length} 行，例如：<br><code>${lines[0]}</code>`);
+    };
+
+    $$("#s-deb .tkr-try button").forEach(b => (b.onclick = () => {
+      if (b.dataset.to !== undefined) { toIn.value = b.dataset.to; return; }
+      pathIn.value = b.dataset.deb === "zip" ? "D:\\deb\\example_1.0_arm64.zip" : "";
+      if (toIn.value === "abc") toIn.value = "30";
+      $$("[name=dbMode]").find(r => r.value === "deb").checked = true;
+    }));
+    hooks[at("s-deb")] = {
+      enter() {
+        gen++; log.clear(); dialog.close();
+        pathIn.value = ""; toIn.value = "30"; $("#dbNopass").checked = true; $("#dbDep").checked = false;
+        $$("[name=dbMode]").find(r => r.value === "deb").checked = true;
+        $("#dbProg").textContent = "進度：尚未開始"; $("#dbStart").disabled = false;
+        tkSay(res, "", "先按畫面上的「選擇檔案…」，再按 Start。（假設 IP 清單已解析出 2 台、帳密已填；檔案是範例）");
       },
       leave() { gen++; },
     };
